@@ -10,7 +10,8 @@ const STUFF = [
 // rödkålssaft's colour at a pH
 function colourOf(ph) { const c = [[1, '#d6204e'], [3, '#e0457b'], [4, '#c04b9b'], [5.5, '#8e4fb3'], [7, '#6a5acd'], [8, '#3d6fd1'], [9.5, '#2a9d8f'], [11.5, '#5cb85c'], [13, '#e8d44d']];
   let best = c[0]; for (const x of c) if (Math.abs(x[0] - ph) < Math.abs(best[0] - ph)) best = x; return best[1]; }
-const word = (ph) => (ph < 6.5 ? 'sur' : ph > 7.5 ? 'basisk' : 'neutral');
+// strict, so that the answer agrees with the labels "Sur (pH under 7)" and "Neutral (pH 7)": milk at 6.5 is weakly acidic
+const word = (ph) => (ph < 7 ? 'sur' : ph > 7 ? 'basisk' : 'neutral');
 const BANK = [
   ['Vad betyder pH 7?', 'Neutralt – varken surt eller basiskt', 'Mycket surt', 'Mycket basiskt', 'Att det är vatten', 'pH-skalan går från 0 till 14. Under 7 är surt, 7 är neutralt, över 7 är basiskt.'],
   ['Vad har lägst pH?', 'Citronsaft', 'Mjölk', 'Tvål', 'Kranvatten', 'Citronsaft har pH ungefär 2 – den är sur.'],
